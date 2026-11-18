@@ -4,9 +4,13 @@ while (true)
 {
     Console.Write("Command (ADD/REMOVE/LIST/COUNT/QUIT): ");
     string? command = Console.ReadLine();
-
+command = command.ToUpper();
     // TODO: Implementer kommandoene.
     // Tips: specimens må IKKE opprettes på nytt inne i løkken.
+    if (!command.Contains("ADD") && !command.Contains("COUNT") && !command.Contains("LIST") && !command.Contains("QUIT") && !command.Contains("REMOVE"))
+    {
+        Console.WriteLine("Not a valid command");
+    }
     if (command.Contains("ADD"))
     {
         if (command.Contains("ADD ")){
