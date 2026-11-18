@@ -1,10 +1,11 @@
+
 List<string> bacons = new List<string>();
-int hvorMange = 0;
 string hva2 = "";
 string hva = "";
-int telle = 0;
-while (true)
-{
+//int hvorMange = 0;
+//int telle = 0;
+
+string input(){
     Console.WriteLine();
     Console.WriteLine("1 - Add bacon");
     Console.WriteLine("2 - Remove bacon");
@@ -13,12 +14,15 @@ while (true)
     Console.WriteLine("5 - Add multiple bacons");
     Console.Write("Choice: ");
 
-    string? choice = Console.ReadLine();
+    return Console.ReadLine();
+}
 
+bool wh(string choice)
+{
     if (choice == "1")
     {
         Console.Write("Bacon name: ");
-        string? name = Console.ReadLine();
+        string name = Console.ReadLine();
         if (!string.IsNullOrWhiteSpace(name))
         {
             bacons.Add(name);
@@ -28,7 +32,7 @@ while (true)
     else if (choice == "2")
     {
         Console.Write("Bacon name: ");
-        string? name = Console.ReadLine();
+        string name = Console.ReadLine();
         if (name is not null && bacons.Remove(name))
         {
             Console.WriteLine("Bacon removed.");
@@ -55,7 +59,7 @@ while (true)
     }
     else if (choice == "4")
     {
-        break;
+        return false;
     }
     else if (choice == "5")
     {
@@ -80,6 +84,19 @@ while (true)
     {
         Console.WriteLine("Unknown choice.");
     }
+    return true;
+}
+//bool a = true;
+while (true)
+{   
+//    a = wh(input());
+    if (!wh(input()))
+    {
+        break;
+    }
 }
 
+
 // TODO: Refaktorer den fungerende koden over til flere metoder.
+
+
