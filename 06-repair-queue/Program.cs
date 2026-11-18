@@ -15,6 +15,6 @@ foreach (string repair in repairs)
     if (!repair.Contains("CANCELLED"))
     {
         Console.WriteLine($"oppgave {jobNumber + 1}, {repairs[jobNumber]}");
+        jobNumber ++;
     }
-    jobNumber ++;
 }
